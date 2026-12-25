@@ -53,7 +53,7 @@ In Codex, ask it to use the `flexdd` skill.
 ## Files
 
 ```
-FlexDD/
+Agent-FlexDD-Skill/
 ├── README.md
 ├── LICENSE         MIT
 ├── install.ps1     installer for Windows
