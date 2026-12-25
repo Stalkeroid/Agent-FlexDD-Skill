@@ -1,15 +1,23 @@
-# SDD skill for Claude Code
+# FlexDD
 
-A skill for a light spec-driven way of work with Claude. Every part of a
-project gets a short spec, the author approves it at a gate, tests are
-written from the spec before the code, and every requirement is traced to
-its tests and code. The skill lays this frame out in a project, at a full
-or a small level; the author fills it with the project's context as the
-work goes on.
+A skill that sets up how a coding agent works in your project: a web app, a
+game, an app or anything else. It agrees the working rules with you point by
+point and writes them into the project's files, so that later chats follow
+them. It only configures; it does not run the development.
 
-It is made for one author working with Claude: the author designs,
-reviews and decides every gate, Claude writes the code. Team work is not
-described.
+Made for a solo developer. Claude Code comes first; Codex is supported.
+
+## What it asks about
+
+1. The project (read from the repository)
+2. Context
+3. Code constraints
+4. Verification
+5. Step size
+6. Who writes the code
+7. Access
+8. Stop points and attempt limit
+9. Commits
 
 ## Install
 
@@ -25,48 +33,35 @@ on Linux and macOS:
 sh install.sh
 ```
 
-It copies `skills/sdd/` into `~/.claude/skills/`, so the skill works in
-every project. Restart Claude Code. To use it in one project only, copy
-`skills/sdd/` into `.claude/skills/` of that project instead.
+It copies `skills/flexdd/` into `~/.claude/skills/`. Restart Claude Code.
+
+For Codex, copy `skills/flexdd/` into `~/.agents/skills/`.
+
+To use it in one project only, copy the folder into `.claude/skills/`
+(Claude Code) or `.agents/skills/` (Codex) of that project.
 
 ## Use
 
-In a new or existing project, type:
+In Claude Code, type in a new or existing project:
 
 ```
-/sdd
+/flexdd
 ```
 
-Claude reads the project, proposes a level, lays out the files from
-`templates/`, fills in what the project shows, and names every filled
-value in the chat. From then on every chat of the project follows its
-`CLAUDE.md`. In a project already laid out it only reports the
-differences.
+In Codex, ask it to use the `flexdd` skill.
 
 ## Files
 
 ```
-SDD-Skill/
-├── README.md                     this file
-├── LICENSE                       MIT
-├── install.ps1                   installer for Windows
-├── install.sh                    installer for Linux and macOS
+FlexDD/
+├── README.md
+├── LICENSE         MIT
+├── install.ps1     installer for Windows
+├── install.sh      installer for Linux and macOS
 └── skills/
-    └── sdd/
-        ├── SKILL.md              what Claude does when the skill runs
-        ├── WHY.md                why each rule is as it is
-        └── templates/            copied into the project
-            ├── CLAUDE.md         who decides, documents, the checks Claude keeps, what to update on a change
-            ├── CONTRIBUTING.md   the work, tests, scenarios, special cases, commits
-            ├── docs/
-            │   ├── VERSION_1.md      the scope of a version
-            │   ├── traceability.md   from each spec point to its tests and code
-            │   └── specs/
-            │       └── README.md     the rules of specs, their template and list
-            └── logs/
-                ├── decisions.md  decisions about design, scope and the work
-                ├── findings.md   errors caught by checks
-                └── gates.md      the gates and every gate decision
+    └── flexdd/
+        ├── SKILL.md    what the agent does when the skill runs
+        └── WHY.md      why each rule is as it is
 ```
 
 ## License
